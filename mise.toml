@@ -67,6 +67,18 @@ python = { command = "uv", args = [ "run", "python" ] }
 # Task
 # -----
 
+[tasks."gh:api:repo"]
+description = "Fetch schema-compatible GitHub metadata; optionally update a mise entry"
+usage       = """
+arg "<owner>" help="GitHub repository owner" env="GITHUB_REPO_OWNER"
+arg "<repo>" help="GitHub repository name" env="GITHUB_REPO_NAME"
+flag "--tool <name>" help="Mise registry name to add or refresh in the catalogue"
+flag "--catalogue <path>" help="Catalogue path (requires --tool)" default="data/mise-pkgs.json"
+"""
+run         = "bun run scripts/github.ts"
+alias       = [ "json:gh:repo", "json:repo" ]
+dir         = "{{ config_root }}"
+
 [tasks."catalogue:validate"]
 description = "Validate the catalogue schema and unique mise entry names"
 usage       = 'arg "[path]" default="data/mise-pkgs.json"'
