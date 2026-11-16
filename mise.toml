@@ -63,10 +63,20 @@ lazy_bins = [ "yamllint" ]
 python = { command = "uv", args = [ "run", "python" ] }
 
 
+# -----
+# Task
+# -----
+
 [tasks."catalogue:validate"]
 description = "Validate the catalogue schema and unique mise entry names"
 usage       = 'arg "[path]" default="data/mise-pkgs.json"'
 run         = 'bun run scripts/validate.ts "$usage_path"'
+dir         = "{{ config_root }}"
+
+[tasks."catalogue:sync"]
+description = "Import all mise registry entries, preserving annotations and GitHub metadata"
+usage       = 'arg "[path]" default="data/mise-pkgs.json"'
+run         = 'bun run scripts/sync.ts "$usage_path"'
 dir         = "{{ config_root }}"
 
 [tool_config]
