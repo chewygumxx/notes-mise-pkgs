@@ -62,6 +62,13 @@ lazy_bins = [ "yamllint" ]
 [wrappers]
 python = { command = "uv", args = [ "run", "python" ] }
 
+
+[tasks."catalogue:validate"]
+description = "Validate the catalogue schema and unique mise entry names"
+usage       = 'arg "[path]" default="data/mise-pkgs.json"'
+run         = 'bun run scripts/validate.ts "$usage_path"'
+dir         = "{{ config_root }}"
+
 [tool_config]
 # Installs take each tool's version, URL and checksum from mise.lock.
 locked = true

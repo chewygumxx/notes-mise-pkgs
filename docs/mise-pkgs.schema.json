@@ -1,0 +1,298 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://raw.githubusercontent.com/chewygumxx/notes-mise-pkgs/main/docs/mise-pkgs.schema.json",
+    "title": "Curated mise registry entries",
+    "description": "One homogeneous object per selected mise registry name. Names must be unique (checked by catalogue:validate).",
+    "type": "array",
+    "items": {
+        "$ref": "#/definitions/entry"
+    },
+    "definitions": {
+        "utcDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+            "description": "ISO 8601 date and time in UTC, with a literal Z suffix."
+        },
+        "entry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "ctime",
+                "mtime",
+                "mise",
+                "github",
+                "classification",
+                "cgxx"
+            ],
+            "properties": {
+                "ctime": {
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/utcDateTime"
+                        }
+                    ],
+                    "description": "When this catalogue entry was created."
+                },
+                "mtime": {
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/utcDateTime"
+                        }
+                    ],
+                    "description": "When this catalogue entry was last changed."
+                },
+                "mise": {
+                    "$ref": "#/definitions/mise"
+                },
+                "github": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/github"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "GitHub metadata, or null when not yet fetched or not hosted on GitHub."
+                },
+                "cgxx": {
+                    "$ref": "#/definitions/cgxx"
+                },
+                "classification": {
+                    "$ref": "#/definitions/classification"
+                }
+            }
+        },
+        "mise": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "backends", "description", "bins", "http_url"],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "description": "Unique registry name from mise registry NAME --json (.short).",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "backends": {
+                    "type": "array",
+                    "description": "Registry backend identifiers in their original preference order.",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "uniqueItems": true,
+                    "minItems": 1
+                },
+                "description": {
+                    "type": ["string", "null"],
+                    "description": "Registry description, or null if not provided."
+                },
+                "bins": {
+                    "type": "array",
+                    "description": "Registry executable names; empty when not provided.",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "uniqueItems": true
+                },
+                "http_url": {
+                    "type": "string",
+                    "description": "Registry entry web page: https://mise-versions.jdx.dev/tools/NAME.",
+                    "format": "uri",
+                    "pattern": "^https://mise-versions\\.jdx\\.dev/tools/[A-Za-z0-9][A-Za-z0-9._-]*$"
+                }
+            }
+        },
+        "github": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "fetched_at",
+                "created_at",
+                "updated_at",
+                "name",
+                "full_name",
+                "description",
+                "topics",
+                "html_url",
+                "archived",
+                "private",
+                "visibility",
+                "pushed_at",
+                "open_issues_count",
+                "stargazers_count",
+                "license",
+                "default_branch",
+                "language"
+            ],
+            "properties": {
+                "fetched_at": {
+                    "$ref": "#/definitions/utcDateTime"
+                },
+                "created_at": {
+                    "$ref": "#/definitions/utcDateTime"
+                },
+                "updated_at": {
+                    "$ref": "#/definitions/utcDateTime"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Repository name, including dots, underscores and hyphens.",
+                    "pattern": "^[A-Za-z0-9_.-]+$"
+                },
+                "full_name": {
+                    "type": "string",
+                    "description": "GitHub repository slug: owner/repository.",
+                    "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$"
+                },
+                "description": {
+                    "type": ["string", "null"],
+                    "description": "Brief repository description, or null if absent."
+                },
+                "topics": {
+                    "type": "array",
+                    "description": "Topics assigned on GitHub.",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "uniqueItems": true
+                },
+                "html_url": {
+                    "type": "string",
+                    "description": "Repository web page.",
+                    "format": "uri"
+                },
+                "archived": {
+                    "type": "boolean",
+                    "description": "Whether GitHub marks the repository as archived."
+                },
+                "private": {
+                    "type": "boolean",
+                    "description": "Whether the repository is private."
+                },
+                "visibility": {
+                    "type": "string",
+                    "enum": ["public", "private", "internal"]
+                },
+                "pushed_at": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/utcDateTime"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Most recent repository push time, not necessarily a commit time."
+                },
+                "open_issues_count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "GitHub open issue count, which also includes pull requests."
+                },
+                "stargazers_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "license": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/definitions/license"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "License metadata detected by GitHub; null when none was detected."
+                },
+                "default_branch": {
+                    "type": "string",
+                    "description": "Repository default branch.",
+                    "minLength": 1
+                },
+                "language": {
+                    "type": ["string", "null"],
+                    "description": "Primary language detected by GitHub, or null if absent."
+                }
+            },
+            "description": "Selected REST repository fields plus the time they were fetched."
+        },
+        "license": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["spdx_id", "name", "url"],
+            "properties": {
+                "spdx_id": {
+                    "type": ["string", "null"],
+                    "description": "SPDX identifier as returned by GitHub, including NOASSERTION when unrecognized."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "License name returned by GitHub.",
+                    "minLength": 1
+                },
+                "url": {
+                    "type": ["string", "null"],
+                    "description": "GitHub license API URL, or null if unavailable.",
+                    "format": "uri"
+                }
+            }
+        },
+        "cgxx": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+                "pinned": {
+                    "type": "boolean",
+                    "description": "Order before unpinned entries in search results."
+                },
+                "hidden": {
+                    "type": "boolean",
+                    "description": "Hide from search results."
+                },
+                "appraisal": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10
+                },
+                "tags": {
+                    "type": "array",
+                    "description": "Human-assigned classification tags; optional namespace, e.g. purpose:formatter.",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?::[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+                    },
+                    "uniqueItems": true
+                },
+                "note": {
+                    "type": "string",
+                    "description": "Personal annotations and remarks."
+                }
+            },
+            "description": "Human-authored values only. Automation preserves these values and creates only an empty object for new entries."
+        },
+        "classification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tags"],
+            "properties": {
+                "tags": {
+                    "type": "array",
+                    "description": "Controlled multi-label classification; empty until reviewed.",
+                    "uniqueItems": true,
+                    "items": {
+                        "$ref": "https://raw.githubusercontent.com/chewygumxx/notes-mise-pkgs/main/docs/classification-tags.schema.json"
+                    }
+                },
+                "note": {
+                    "type": "string",
+                    "description": "Evidence, scope limitations, or rationale for the assigned classifications."
+                }
+            }
+        }
+    }
+}
