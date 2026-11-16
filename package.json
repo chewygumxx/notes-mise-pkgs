@@ -77,8 +77,11 @@
         "sort-package-json": "^4.0.0",
         "typescript": "^7.0.2"
     },
-    "engines": {
-        "bun": ">=1.4"
+    "devEngines": {
+        "runtime": {
+            "name": "bun",
+            "version": "1.4.2"
+        }
     },
     "cspell": {
         "import": [
