@@ -6,19 +6,19 @@
       "name": "notes-mise-pkgs",
       "devDependencies": {
         "@biomejs/biome": "2.5.14",
-        "@chewygumxx/actionlint-config": "^1.0.1",
-        "@chewygumxx/biome-config": "^1.0.0",
-        "@chewygumxx/commitlint-config": "^1.0.0",
-        "@chewygumxx/cspell-config": "^1.0.1",
+        "@chewygumxx/actionlint-config": "^1.0.2",
+        "@chewygumxx/biome-config": "^1.4.0",
+        "@chewygumxx/commitlint-config": "^1.4.0",
+        "@chewygumxx/cspell-config": "^1.1.1",
         "@chewygumxx/cz-commitlint": "^1.0.2",
-        "@chewygumxx/editorconfig-checker-config": "^1.0.1",
+        "@chewygumxx/editorconfig-checker-config": "^1.1.0",
         "@chewygumxx/markdownlint-cli2-config": "^1.1.0",
         "@chewygumxx/prettier-config": "^1.0.1",
         "@chewygumxx/remark-preset": "^1.1.0",
         "@chewygumxx/secretlint-rule-preset": "^1.0.1",
-        "@chewygumxx/shellcheck-config": "^1.0.1",
+        "@chewygumxx/shellcheck-config": "^1.1.0",
         "@chewygumxx/tsconfig": "^1.0.1",
-        "@chewygumxx/yamllint-config": "^1.0.0",
+        "@chewygumxx/yamllint-config": "^1.0.1",
         "@commitlint/cli": "^21.2.2",
         "@types/bun": "^1.4.2",
         "commitizen": "^4.3.2",
@@ -61,17 +61,17 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.5.14", "", { "os": "win32", "cpu": "x64" }, "sha512-oJWmBhoHsnhUKIke+0gXDX0mltJrWHA1UyHsrTlXwX0TL64ilVZAo+TYZm97baecV0esBdpzy3k96q+09JaZUQ=="],
 
-    "@chewygumxx/actionlint-config": ["@chewygumxx/actionlint-config@1.0.1", "", {}, "sha512-FdnQjMmbkGpi9D+9LblIUydjaaPF94hCuYVp6tfiEQYh0zzieEsiziiWASnFcmqraTyFmM7FdMJF9gDvZUtUDg=="],
+    "@chewygumxx/actionlint-config": ["@chewygumxx/actionlint-config@1.0.2", "", {}, "sha512-jOtgkGu4bZUXlsg0FHHQF5KVYjlX86/m//nHNIr8xf/absGI2FtfmQh5/Ony+R7gzW5sWKx3UliKbzNF+wq35g=="],
 
-    "@chewygumxx/biome-config": ["@chewygumxx/biome-config@1.0.0", "", { "peerDependencies": { "@biomejs/biome": "^2.5.14" } }, "sha512-YUj9nVuAVdTAyzm/Bb3u4eeSIn5hNgfImH1CSE0kL0vkuNX2Iuzx4/YOGs0ZVvOhUzkX863psydyInwnZqDVwQ=="],
+    "@chewygumxx/biome-config": ["@chewygumxx/biome-config@1.4.0", "", { "peerDependencies": { "@biomejs/biome": "^2.5.14" } }, "sha512-xU03TeELHCPUGKVVdBkP9WhaXddbYQE3/+UGhi4vtg6e9Fxcpo9JNQc0yGZsA2KdH/cbUgJfa8Qbkkya58Ur5w=="],
 
-    "@chewygumxx/commitlint-config": ["@chewygumxx/commitlint-config@1.0.0", "", { "dependencies": { "@commitlint/config-conventional": "^21.2.2", "@commitlint/types": "^21.2.2", "conventional-changelog-conventionalcommits": "^10.4.0" }, "peerDependencies": { "@commitlint/cli": "^21.2.2" } }, "sha512-yuDlqYqRDJfJaxD3jQdYFAb2O9c5FnblpZOBerxxFXUgdgly5Kx+XxHkJ0H5JjEUcBWSIPD0OCUamxHSdafEFg=="],
+    "@chewygumxx/commitlint-config": ["@chewygumxx/commitlint-config@1.4.0", "", { "dependencies": { "@commitlint/config-conventional": "^21.2.2", "@commitlint/load": "^21.2.3", "@commitlint/types": "^21.2.2", "conventional-changelog-conventionalcommits": "^10.4.0" }, "peerDependencies": { "@commitlint/cli": "^21.2.2" }, "bin": { "cgxx-commit-rules": "bin/cgxx-commit-rules.js" } }, "sha512-WnTxsSPs7WNKUWnPvFVE3L/UHLz4skOEyueIPUZl7ATCAEClcqPudVbXD2902HLgmS3E/5249gmnHbO50zPyhA=="],
 
-    "@chewygumxx/cspell-config": ["@chewygumxx/cspell-config@1.0.1", "", { "peerDependencies": { "cspell": "^10.3.6" } }, "sha512-qGhjtjgHK44yJF2SaqsdpJGyxi+WsUJy2x/BNIT2Eyp7hsE/suT9+ClGLlo43yZ0ftm/wLAhYB1qpO2Jj4W/dQ=="],
+    "@chewygumxx/cspell-config": ["@chewygumxx/cspell-config@1.1.1", "", { "peerDependencies": { "cspell": "^10.3.6" }, "bin": { "cgxx-cspell-words": "bin/cgxx-cspell-words.js" } }, "sha512-Dhm1XAICSchmAU6xTKv/g2uBVkX3Hk0mmEg7Qp8BV2S8LNX3bh3H8V/gzzQIzNc6f173bzKBaO307zuzMcowhg=="],
 
     "@chewygumxx/cz-commitlint": ["@chewygumxx/cz-commitlint@1.0.2", "", { "dependencies": { "@commitlint/cz-commitlint": "^21.2.3", "@commitlint/load": "^21.2.3", "@commitlint/types": "^21.2.3" }, "peerDependencies": { "commitizen": "^4.3.2", "inquirer": "^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0" } }, "sha512-MkyoPNHLA8JOQMJakC+s6XamOpYJBkp6EUQyFch4lDDWBC9WTBxAq1c7ZQIQNr8j46yrwliQIgfAFE0V3o77SA=="],
 
-    "@chewygumxx/editorconfig-checker-config": ["@chewygumxx/editorconfig-checker-config@1.0.1", "", {}, "sha512-Rxlvxza6hPdeU2WEOSbo7iASqGL2G4S5GhBcyA0KgeftAz1K7SULShm041qiSFMaLSi2eMa0yAxKO1QKFBPAJg=="],
+    "@chewygumxx/editorconfig-checker-config": ["@chewygumxx/editorconfig-checker-config@1.1.0", "", {}, "sha512-QDxCYRjvUu0NP5Z+ygBw8b25xWjQG7W1ROISObssooKuYbPwg4TXr/mnYsc7/jatm/qUGRcKhF3SYznEC29pAA=="],
 
     "@chewygumxx/markdownlint-cli2-config": ["@chewygumxx/markdownlint-cli2-config@1.1.0", "", { "peerDependencies": { "markdownlint-cli2": "^0.23.3" } }, "sha512-kkHjZ6IeCumPU0J3xECzdA6sGrq8eJTlLtMgTq+uiZTdolWFbwK6j1NCd3VC+W1JefC+2YGYpvmC7Vm9rioTFg=="],
 
@@ -81,11 +81,11 @@
 
     "@chewygumxx/secretlint-rule-preset": ["@chewygumxx/secretlint-rule-preset@1.0.1", "", { "dependencies": { "@secretlint/secretlint-rule-no-dotenv": "^13.0.7", "@secretlint/secretlint-rule-no-homedir": "^13.0.7", "@secretlint/secretlint-rule-preset-recommend": "^13.0.7" }, "peerDependencies": { "secretlint": "^13.0.7" } }, "sha512-oKRK5Cd+07NaXSJfWGSJV7DzO1ZVEbUGyh0o+u3f/yvtPLWS7QgWmxivOYa6cTwfiXd2tZQAK3Q7/DJcfS4lHw=="],
 
-    "@chewygumxx/shellcheck-config": ["@chewygumxx/shellcheck-config@1.0.1", "", {}, "sha512-9DBtIedm5UTcv8vmgKv2wz9fcN3Fmk9Aw7w8FZc6SGwulld+/c7bGKX60n2XOAoGjIXEj6yQI5D0hPezzVn54w=="],
+    "@chewygumxx/shellcheck-config": ["@chewygumxx/shellcheck-config@1.1.0", "", {}, "sha512-YgVIIAemKjuQ5D3DayNM7F0gBVtULNdJ7w0g7x2LuiRK561D1A7UKYX5dF7aUjdt6MkYplTxuoJMumKs8xm7UQ=="],
 
     "@chewygumxx/tsconfig": ["@chewygumxx/tsconfig@1.0.1", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-4mIj2tB1Q1O9yoNGKfYMBS3sQmX0guZvbAQFFKLVa5d0MrVKF4gx0hD70P2b1LMzVxG8VlpXfEBpDH/mL1FiPQ=="],
 
-    "@chewygumxx/yamllint-config": ["@chewygumxx/yamllint-config@1.0.0", "", {}, "sha512-OvmULncqfjLhioUfVoRTzPZ8zzd2y+bOo5gPZpS9MrYP7p5xPWTTTKweBIRG6m8ebGXAYdUUUg6vxmElVnmEbQ=="],
+    "@chewygumxx/yamllint-config": ["@chewygumxx/yamllint-config@1.0.1", "", {}, "sha512-tzSARI7mA4+6H7UiIPLipgQ0K3LVmKKSwCzUt+mFFcqkcej6r1wGcNSTr5fBA8pTMt3oSQxpdDhlNjoHXalmsQ=="],
 
     "@commitlint/cli": ["@commitlint/cli@21.2.3", "", { "dependencies": { "@commitlint/config-conventional": "^21.2.3", "@commitlint/format": "^21.2.3", "@commitlint/lint": "^21.2.3", "@commitlint/load": "^21.2.3", "@commitlint/read": "^21.2.3", "@commitlint/types": "^21.2.3", "tinyexec": "^1.0.0", "yargs": "^18.0.0" }, "bin": { "commitlint": "cli.js" } }, "sha512-5yOX6IRjcrIReCxpyAd04hgI/yhUMpVBJ/ouwFV0wk9yx5+fYRDWZWJ5h55Tbedgfol+5m2mU5nqzbB8g3v0vQ=="],
 
