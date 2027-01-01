@@ -59,9 +59,6 @@ depends   = [ "uv" ]
 lazy      = true
 lazy_bins = [ "yamllint" ]
 
-[wrappers]
-python = { command = "uv", args = [ "run", "python" ] }
-
 
 # -----
 # Task
