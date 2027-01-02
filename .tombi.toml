@@ -13,6 +13,10 @@
 
 toml-version = "v1.1.0"
 
+# mise lock writes these for its pipx tools, in uv's layout.
+[files]
+exclude = [ ".config/mise/locks/**", ".mise/locks/**" ]
+
 [format]
 [format.rules]
 array-bracket-space-width       = 1
