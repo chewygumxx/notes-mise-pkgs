@@ -1,16 +1,7 @@
----
-ctime: 2026-11-16
-mtime: 2026-11-16
-spdx: GPL-3.0-only
-title: Regarding DevTool Schema
-description:
-tags:
----
-
 <!--
    -
    - ~chewygumxx/notes-mise-pkgs.git
-   - ::: :/schema-draft-notes.md
+   - ::: :/docs/notes/schema-draft-notes.md
    -
    -->
 

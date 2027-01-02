@@ -1,16 +1,7 @@
----
-ctime: 2026-11-16
-mtime: 2026-11-16
-spdx: GPL-3.0-only
-title: Curated devtool shortlist
-description:
-tags:
----
-
 <!--
    -
    - ~chewygumxx/notes-mise-pkgs.git
-   - ::: :/mise-pkg-shortlist.md
+   - ::: :/docs/notes/mise-pkg-shortlist.md
    -
    -->
 
