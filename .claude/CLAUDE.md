@@ -1,14 +1,3 @@
----
-ctime: 2026-09-29
-mtime: 2026-10-05
-spdx: GPL-3.0-only
-title: CLAUDE.md
-description: "Repository instructions"
-tags:
-  - claude
-  - llm
----
-
 <!--
    -
    - ~chewygumxx/notes-mise-pkgs.git

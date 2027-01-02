@@ -1,16 +1,3 @@
----
-ctime: 2026-11-15
-mtime: 2026-11-15
-spdx: GPL-3.0-only
-title: "notes-mise-pkgs"
-description: "Notes pertaining to mise registry.tools"
-tags:
-  - mise
-  - mise-versions
-  - note
-  - serialised-data
----
-
 <!--
    -
    - ~chewygumxx/notes-mise-pkgs.git

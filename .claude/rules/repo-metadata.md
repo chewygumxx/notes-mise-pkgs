@@ -1,16 +1,10 @@
 ---
-ctime: 2026-09-27
-mtime: 2026-10-05
-spdx: GPL-3.0-only
 title: Repository metadata
 description: >-
   Why GitHub settings are edited in .repo-metadata.jsonc, which CI applies on
   every push to main, and not on GitHub.
 paths:
   - ".repo-metadata.jsonc"
-tags:
-  - llm
-  - claude
 ---
 
 <!--
